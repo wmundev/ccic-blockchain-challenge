@@ -12,13 +12,13 @@ Credentials not needed
 
 # Project setup instructions
 
-Use Node.js 24 (the major version is pinned in `.node-version`) and pnpm 11.25.0,
+Use Node.js 24 (the major version is pinned in `.node-version`) and pnpm 12.30.1,
 as declared in `package.json`. The app uses Vite, React 17 and TypeScript;
 Vitest runs the component tests. The migration retains React 17 and Material UI 4.
 
 ```sh
 corepack enable
-corepack prepare pnpm@11.25.0 --activate
+corepack prepare pnpm@12.30.1 --activate
 pnpm install --frozen-lockfile
 pnpm start
 ```
@@ -54,7 +54,7 @@ both production and preview deployments:
 | Build output directory | `build` |
 | Build system | v3 |
 | `NODE_VERSION` environment variable | `24` (or remove the override so `.node-version` is used) |
-| `PNPM_VERSION` environment variable | `11.25.0` |
+| `PNPM_VERSION` environment variable | `12.30.1` |
 
 The output remains `build/`, matching the personal website and the old CRA build;
 do not use Vite's default `dist/` when selecting the framework preset. The
