@@ -5,17 +5,12 @@ import Album from "./Album";
 describe('Album', () => {
     test('renders genesis block link', () => {
         render(<Album />);
-        const linkElement = screen.getByText(/Genesis Block/i);
+        const linkElement = screen.getByRole('link', { name: /Genesis Block/i });
         expect(linkElement).toBeInTheDocument();
     });
 
-    describe('Snackbar', () => {
-        test('should render wrong answer on startup', () => {
-            render(<Album />);
-            const linkElement = screen.getByText(/You got the wrong answer!/i);
-            expect(linkElement).toBeInTheDocument();
-        })
-    })
+    test('renders the challenge', () => {
+        render(<Album />);
+        expect(screen.getByRole('button', { name: /check my chain/i })).toBeInTheDocument();
+    });
 })
-
-

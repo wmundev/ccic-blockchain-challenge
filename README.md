@@ -23,8 +23,8 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open http://localhost:3000 for development. Components containing JSX use the
-`.jsx` or `.tsx` extension. Vite uses the root `index.html` as its entry point;
+Open http://localhost:3000 for development. Application code is TypeScript;
+files containing JSX use the `.tsx` extension. Vite uses the root `index.html` as its entry point;
 static files remain in `public/`.
 
 ```sh
