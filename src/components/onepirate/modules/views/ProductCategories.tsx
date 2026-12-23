@@ -1,11 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import { createStyles, withStyles } from '@material-ui/core/styles';
+import type { Theme, WithStyles } from '@material-ui/core/styles';
 import ButtonBase from '@material-ui/core/ButtonBase';
 import Container from '@material-ui/core/Container';
 import Typography from '../components/Typography';
 
-const styles = (theme) => ({
+const styles = (theme: Theme) => createStyles({
   root: {
     marginTop: theme.spacing(8),
     marginBottom: theme.spacing(4),
@@ -83,7 +83,7 @@ const styles = (theme) => ({
   },
 });
 
-function ProductCategories(props) {
+function ProductCategories(props: WithStyles<typeof styles>) {
   const { classes } = props;
 
   const images = [
@@ -181,9 +181,5 @@ function ProductCategories(props) {
     </Container>
   );
 }
-
-ProductCategories.propTypes = {
-  classes: PropTypes.object.isRequired,
-};
 
 export default withStyles(styles)(ProductCategories);
