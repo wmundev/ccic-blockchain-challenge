@@ -12,6 +12,7 @@ import OpenInNewIcon from "@material-ui/icons/OpenInNew";
 import Alert from "@material-ui/lab/Alert";
 import AlertTitle from "@material-ui/lab/AlertTitle";
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
+import type { DropResult } from "react-beautiful-dnd";
 import Typography from "./onepirate/modules/components/Typography";
 import blockImage1 from "../images/blockchain-image-1steg.jpg";
 import blockImage2 from "../images/blockchain-image-2steg.jpg";
@@ -23,10 +24,20 @@ import blockImage7 from "../images/blockchain-image-7steg.jpg";
 import blockImage8 from "../images/blockchain-image-8steg.jpg";
 import blockImage9 from "../images/blockchain-image-9steg.jpg";
 
+interface Block {
+  id: string;
+  image: string;
+  name: string;
+}
+
+interface ChallengeProps {
+  initialBlocks?: Block[];
+}
+
 const SOLUTION = ["1", "3", "7", "5", "9", "4", "6", "2", "8"];
 const FLAG = "FLAG{250:champic}";
 
-const BLOCKS = [
+const BLOCKS: Block[] = [
   { id: "1", image: blockImage1, name: "Leather jacket" },
   { id: "2", image: blockImage2, name: "Place setting" },
   { id: "3", image: blockImage3, name: "Rooftop sign" },
@@ -39,7 +50,7 @@ const BLOCKS = [
 ];
 
 // Ordered from a gentle nudge to the full method. None gives away the order.
-const HINTS = [
+const HINTS: React.ReactNode[] = [
   "Take another look at Ryan's hobbies. Does every photo match its caption?",
   "Steganography is the art of hiding a message inside something ordinary, like a picture. Ryan left you nine pictures.",
   <>
@@ -133,26 +144,26 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-const isSolved = (blocks) =>
+const isSolved = (blocks: Block[]) =>
   blocks.every((block, index) => block.id === SOLUTION[index]);
 
-export default function Challenge({ initialBlocks = BLOCKS }) {
+export default function Challenge({ initialBlocks = BLOCKS }: ChallengeProps) {
   const classes = useStyles();
   const [blocks, setBlocks] = useState(initialBlocks);
   // null until the player asks for a check, and again once they change the order
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState<"solved" | "wrong" | null>(null);
   const [hintsShown, setHintsShown] = useState(0);
-  const latestHint = useRef(null);
+  const latestHint = useRef<HTMLLIElement>(null);
   const solved = result === "solved";
 
   // Reading order continues from the new hint, even when the button goes away.
   useEffect(() => {
     if (hintsShown > 0) {
-      latestHint.current.focus();
+      latestHint.current?.focus();
     }
   }, [hintsShown]);
 
-  const onDragEnd = ({ source, destination }) => {
+  const onDragEnd = ({ source, destination }: DropResult) => {
     if (!destination || destination.index === source.index) {
       return;
     }
@@ -266,7 +277,7 @@ export default function Challenge({ initialBlocks = BLOCKS }) {
             </Button>
             <div role="status">
               {result === "wrong" && (
-                <Alert severity="info" role={null} className={classes.result}>
+                <Alert severity="info" role="presentation" className={classes.result}>
                   <AlertTitle>Not quite, the chain is still broken</AlertTitle>
                   Your blocks are right where you left them. Move them around
                   and check again, or take a hint if you're stuck.
@@ -275,7 +286,7 @@ export default function Challenge({ initialBlocks = BLOCKS }) {
               {solved && (
                 <Alert
                   severity="success"
-                  role={null}
+                  role="presentation"
                   className={classes.result}
                 >
                   <AlertTitle>You repaired the chain!</AlertTitle>

@@ -1,10 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import { createStyles, withStyles } from '@material-ui/core/styles';
+import type { Theme, WithStyles } from '@material-ui/core/styles';
 import { capitalize } from '@material-ui/core/utils';
 import MuiTypography from '@material-ui/core/Typography';
+import type { TypographyProps as MuiTypographyProps } from '@material-ui/core/Typography';
 
-const styles = (theme) => ({
+const styles = (theme: Theme) => createStyles({
   markedH2Center: {
     height: 4,
     width: 73,
@@ -45,24 +46,27 @@ const variantMapping = {
   subtitle1: 'h3',
 };
 
-function Typography(props) {
+interface TypographyProps
+  extends Omit<MuiTypographyProps, 'classes'>,
+    WithStyles<typeof styles> {
+  component?: React.ElementType;
+  marked?: false | 'center' | 'left';
+}
+
+function Typography(props: TypographyProps) {
   const { children, classes, marked = false, variant, ...other } = props;
+  // Only some variant and position pairs have a style, e.g. markedH4Center.
+  const markedClass =
+    marked && variant
+      ? (`marked${capitalize(variant) + capitalize(marked)}` as keyof typeof classes)
+      : null;
 
   return (
     <MuiTypography variantMapping={variantMapping} variant={variant} {...other}>
       {children}
-      {marked ? (
-        <span className={classes[`marked${capitalize(variant) + capitalize(marked)}`]} />
-      ) : null}
+      {markedClass ? <span className={classes[markedClass]} /> : null}
     </MuiTypography>
   );
 }
-
-Typography.propTypes = {
-  children: PropTypes.node,
-  classes: PropTypes.object.isRequired,
-  marked: PropTypes.oneOf([false, 'center', 'left']),
-  variant: PropTypes.string,
-};
 
 export default withStyles(styles)(Typography);
