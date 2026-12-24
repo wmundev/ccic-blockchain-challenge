@@ -47,7 +47,7 @@ both production and preview deployments:
 
 | Setting | Value |
 | --- | --- |
-| Production branch | `master` |
+| Production branch | `main` |
 | Framework preset | React (Vite), or None with the explicit settings below |
 | Root directory | Repository root (leave blank) |
 | Build command | `pnpm build` |
